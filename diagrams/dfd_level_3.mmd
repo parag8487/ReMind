@@ -1,0 +1,38 @@
+---
+title: Level-3 DFD
+---
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#ffffff', 'primaryBorderColor': '#d1d5db', 'primaryTextColor': '#1f2937', 'lineColor': '#9ca3af', 'fontFamily': 'Inter, system-ui, sans-serif'}}}%%
+flowchart LR
+    classDef default fill:#ffffff,stroke:#d1d5db,stroke-width:1px,color:#1f2937;
+    classDef system fill:#eff6ff,stroke:#60a5fa,stroke-width:1.5px,color:#1e40af,font-weight:600;
+    classDef action fill:#fdf8f6,stroke:#fbbf24,stroke-width:1px,color:#92400e;
+    classDef db fill:#f0fdf4,stroke:#86efac,stroke-width:1px,color:#166534;
+
+    Chrome([Chrome<br/>APIs]):::system
+    UI([User<br/>Interface]):::system
+    Offscreen([Offscreen<br/>AI]):::system
+
+    D1[(Raw<br/>Captures)]:::db
+    D2[(Vector<br/>Index)]:::db
+    
+    P1((Extract<br/>Tab)):::action
+    P2((AI<br/>Vectorize)):::action
+    P3((Query<br/>Engine)):::action
+    P4((Search<br/>Ranker)):::action
+
+    %% Ultra-compact Flow
+    Chrome -->|Data| P1
+    P1 -->|Meta| D1
+    
+    P1 -->|Text| P2
+    P2 <-->|Gen| Offscreen
+    P2 -->|Save| D2
+    
+    UI -->|Search| P3
+    P3 <-->|Embed| Offscreen
+    P3 -->|Vector| P4
+    
+    D1 -->|Filter| P4
+    D2 -->|Match| P4
+    
+    P4 -->|Results| UI

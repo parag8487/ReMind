@@ -1,0 +1,59 @@
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#ffffff', 'primaryBorderColor': '#d1d5db', 'primaryTextColor': '#1f2937', 'lineColor': '#9ca3af', 'fontFamily': 'Inter, system-ui, sans-serif'}}}%%
+flowchart LR
+    classDef default fill:#ffffff,stroke:#d1d5db,stroke-width:1px,color:#1f2937;
+    classDef actor fill:#f3f4f6,stroke:#9ca3af,stroke-width:1px,color:#1f2937,font-weight:600;
+    classDef system fill:#eff6ff,stroke:#60a5fa,stroke-width:1.5px,color:#1e40af,font-weight:600;
+    classDef action fill:#fdf8f6,stroke:#fbbf24,stroke-width:1px,color:#92400e;
+
+    %% Actors
+    User((User)):::actor
+    ChromeAPI((Chrome Browser API)):::system
+    AIModels((Local AI Models\nGemini/Transformers)):::system
+
+    %% TraceBack Feature
+    subgraph TraceBack [TraceBack Module]
+        direction TB
+        UC1([Capture Active Tab]):::action
+        UC2([Search Browsing History]):::action
+    end
+
+    %% AdaptiveFocus Feature
+    subgraph AdaptiveFocus [AdaptiveFocus Module]
+        direction TB
+        UC3([Adapt Text for Dyslexia]):::action
+        UC4([Adapt Text for ADHD]):::action
+    end
+
+    %% ReZone Feature
+    subgraph ReZone [ReZone Module]
+        direction TB
+        UC5([Track Focus & Drifts]):::action
+        UC6([Redirect from Distractions]):::action
+    end
+
+    %% ZenPet Feature
+    subgraph ZenPet [ZenPet Module]
+        direction TB
+        UC7([Interact with Virtual Pet]):::action
+        UC8([AI Rewrite/Proofread]):::action
+    end
+
+    %% HTMLCon Feature
+    subgraph HTMLCon [HTMLCon Module]
+        direction TB
+        UC9([Crop Screen & Convert UI]):::action
+    end
+
+    %% User Interactions
+    User --> UC1 & UC2 & UC3 & UC4 & UC5 & UC6 & UC7 & UC8 & UC9
+
+    %% System Interactions
+    UC1 -->|Tab Capture/Storage| ChromeAPI
+    UC1 -->|Embedding Generation| AIModels
+    UC2 -->|Semantic Matching| AIModels
+    UC3 -->|Text Summarization| AIModels
+    UC4 -->|Text Formatting| AIModels
+    UC5 -->|Tab Visibility Events| ChromeAPI
+    UC6 -->|Content Relevance Check| AIModels
+    UC8 -->|Text Modification| AIModels
+    UC9 -->|Visible Tab Capture| ChromeAPI

@@ -1,0 +1,27 @@
+---
+title: Level-1 DFD
+---
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#ffffff', 'primaryBorderColor': '#d1d5db', 'primaryTextColor': '#1f2937', 'lineColor': '#9ca3af', 'fontFamily': 'Inter, system-ui, sans-serif'}}}%%
+flowchart LR
+    classDef default fill:#ffffff,stroke:#d1d5db,stroke-width:1px,color:#1f2937;
+    classDef actor fill:#f3f4f6,stroke:#9ca3af,stroke-width:1px,color:#1f2937,font-weight:600;
+    classDef system fill:#eff6ff,stroke:#60a5fa,stroke-width:1.5px,color:#1e40af,font-weight:600;
+
+    User([User]):::actor
+    
+    subgraph Level_1_Context [System Boundary]
+        direction TB
+        System((ReMind Extension)):::system
+    end
+    
+    Chrome([Chrome APIs]):::system
+    LocalAI([Local AI Models]):::system
+
+    User -->|UI Interactions| System
+    System -->|Visual Output| User
+
+    System -->|Requests| Chrome
+    Chrome -->|DOM & Captures| System
+
+    System -->|Prompt/Raw Text| LocalAI
+    LocalAI -->|Analysis/Embeddings| System

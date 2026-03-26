@@ -100,6 +100,16 @@ document.getElementById('btn-zenpet').addEventListener('click', () => {
   window.location.href = '../features/zenpet/popup/index.html';
 });
 
+document.getElementById('btn-analytics').addEventListener('click', () => {
+  // Navigate to Analytics page
+  window.location.href = '../features/analytics/index.html';
+});
+
+document.getElementById('btn-analytics').addEventListener('click', () => {
+  // Navigate to Mind Palace Analytics
+  window.location.href = '../features/analytics/index.html';
+});
+
 document.getElementById('btn-ai-check').addEventListener('click', async () => {
   const resultBox = document.getElementById('ai-result-box');
   const statusText = document.getElementById('ai-status-text');

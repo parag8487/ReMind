@@ -1,0 +1,57 @@
+---
+title: Level-2 DFD
+---
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#ffffff', 'primaryBorderColor': '#d1d5db', 'primaryTextColor': '#1f2937', 'lineColor': '#9ca3af', 'fontFamily': 'Inter, system-ui, sans-serif'}}}%%
+flowchart LR
+    classDef default fill:#ffffff,stroke:#d1d5db,stroke-width:1px,color:#1f2937;
+    classDef actor fill:#f3f4f6,stroke:#9ca3af,stroke-width:1px,color:#1f2937,font-weight:600;
+    classDef system fill:#eff6ff,stroke:#60a5fa,stroke-width:1.5px,color:#1e40af,font-weight:600;
+    classDef action fill:#fdf8f6,stroke:#fbbf24,stroke-width:1px,color:#92400e;
+    classDef db fill:#f0fdf4,stroke:#86efac,stroke-width:1px,color:#166534;
+
+    subgraph Entities [External Actors]
+        direction TB
+        User([User]):::actor
+    end
+
+    subgraph Core [ReMind Core Modules]
+        direction TB
+        P1((TraceBack)):::action
+        P2((AdaptiveFocus)):::action
+        P3((ReZone)):::action
+        P4((ZenPet)):::action
+        P5((HTMLCon)):::action
+    end
+
+    subgraph Backend [System Services & Storage]
+        direction TB
+        Chrome([Chrome APIs]):::system
+        LocalAI([Local AI Models]):::system
+        DB[(Extension Storage)]:::db
+    end
+
+    %% Flow Definitions
+    User -->|Search| P1
+    P1 -->|Capture| Chrome
+    Chrome -->|Screenshots| P1
+    P1 -->|Save Captures| DB
+    P1 -->|Embeddings| LocalAI
+
+    User -->|Adaptation Prefs| P2
+    Chrome -->|DOM| P2
+    P2 -->|Prompts| LocalAI
+    LocalAI -->|Accessible Text| P2
+
+    Chrome -->|Tab Events| P3
+    P3 -->|Goal Check| DB
+    P3 -->|Context| LocalAI
+    LocalAI -->|Classification| P3
+    P3 -->|Alerts| User
+
+    User -->|Commands| P4
+    P4 -->|Pet State| DB
+    P4 -->|Modification| LocalAI
+
+    User -->|Crop Box| P5
+    P5 -->|Capture Tab| Chrome
+    P5 -->|Save Image| DB

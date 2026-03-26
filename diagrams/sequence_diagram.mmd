@@ -1,0 +1,39 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Inter, system-ui, sans-serif', 'primaryColor': '#ffffff', 'primaryBorderColor': '#d1d5db', 'actorBkg': '#f3f4f6', 'actorBorder': '#9ca3af', 'signalColor': '#4b5563', 'signalTextColor': '#374151', 'noteBkgColor': '#fdf8f6', 'noteBorderColor': '#fbbf24', 'noteTextColor': '#92400e'}}}%%
+sequenceDiagram
+    autonumber
+    actor User
+    participant Chrome as Chrome API (Tabs)
+    participant BG as Background ServiceWorker
+    participant CS as Content Script
+    participant Store as StorageManager
+    participant Offscreen as Offscreen AI Worker
+
+    Note over BG,Chrome: Auto-Capture Interval (15s) or Manual Trigger
+    BG->>Chrome: Query active tab details
+    Chrome-->>BG: Return Tab (ID, URL, Title)
+    
+    alt is URL Valid for Capture?
+        BG->>Chrome: captureVisibleTab()
+        Chrome-->>BG: Return Base64 Screenshot Image
+        
+        BG->>CS: Send request: extractText
+        CS-->>BG: Return Extracted DOM Text
+        
+        BG->>Store: saveCapture(URL, Title, Screenshot, Text)
+        Store-->>BG: Return new Capture ID
+        
+        Note over BG,Offscreen: Asynchronous AI Processing
+        BG->>Offscreen: postMessage: analyze_capture (Text Payload)
+        
+        Note over Offscreen: Transformers.js loads model & chunk text
+        Offscreen->>Offscreen: Generate Math Dense Vector
+        
+        Offscreen-->>BG: Return analysis_complete (Vector Array)
+        
+        BG->>Store: updateCapture(Capture ID, Vector Embedding)
+        Store-->>BG: Confirm Update Success
+        
+        BG->>Store: Publish event: "Semantic Index Updated"
+    else Invalid URL (e.g., chrome://)
+        BG->>BG: Ignore tab and abort capture
+    end

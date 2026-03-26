@@ -1,0 +1,22 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE config
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node dependencies (if any)
+node_modules/
+
+# Local data / Backups
+*.log
+.env
+local_backups/
+
+# Chrome Extension specific
+*.crx
+*.pem

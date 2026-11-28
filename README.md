@@ -2,6 +2,8 @@
 
 **Unified Cognitive AI Assistant. Recall everything, adapt everywhere.**
 
+🏆 **First place, HackWins TechSprint 2026 (Open Innovation)** · [Download v1.3.0](https://github.com/parag8487/ReMind/releases/tag/v1.3.0) · [Demo video](https://www.youtube.com/watch?v=bOu8-EHWxEQ)
+
 ReMind combines the power of **TraceBack** (photographic memory), **Adaptive Focus** (learning accessibility), **ReZone** (focus guardian), and **HTMLify** (content transformer) into a single, cohesive Chrome extension. **All data processing happens locally** using Chrome's built-in Gemini Nano AI, ensuring complete privacy.
 
 ---
@@ -326,6 +328,14 @@ Try launching Chrome interactions with this command line flag:
 
 
 ### Install the Extension
+
+**Quickest: from the release**
+
+1. Download [`ReMind-v1.3.0.zip`](https://github.com/parag8487/ReMind/releases/tag/v1.3.0) and extract it.
+2. Open `chrome://extensions/`, enable **Developer mode** (top right) and click **Load unpacked**.
+3. Select the extracted `ReMind` folder (the one containing `manifest.json`).
+
+**Or from source**
 
 1. **Clone the Repository**
    ```bash
